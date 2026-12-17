@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const panes=['loginPanel','instructionsPanel','examPanel','donePanel'];
 const cfg=window.EXAM_CONFIG||{};
-const apiURL=(cfg.supabaseUrl||'').includes('REEMPLAZAR')?'':(cfg.supabaseUrl||'').replace(/\/$/,'')+'/functions/v1/exam-api';
+const apiURL=(cfg.supabaseUrl||'').includes('REEMPLAZAR')?'':(cfg.supabaseUrl||'').replace(/\/$/,'')+'/functions/v1/quick-action';
 let examInfo=null,accessCode='',sessionToken='',attemptId='',armed=false,busy=false;
 let currentPosition=0,deadlineAt=0,clock=null,returning=false;
 const eventQueueKey='ex_events_pending_v2';
