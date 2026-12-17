@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Panel docente — Evaluaciones</title><link rel="stylesheet" href="style.css"/>
+</head><body>
+<header><div class="wrap"><div class="school">PANEL DOCENTE · EVALUACIONES</div><div class="term">Docente: Mg. León Rivera Mallma</div></div></header>
+<main class="wrap">
+<section class="card narrow" id="authPanel">
+  <p class="eyebrow">Acceso reservado</p><h1>Panel docente</h1>
+  <p class="muted">Acceso mediante una cuenta autorizada de Supabase Auth. Los estudiantes no tienen acceso a las calificaciones ni al banco de respuestas.</p>
+  <form id="authForm"><label for="email">Correo de cuenta docente</label><input id="email" type="email" autocomplete="username" required/>
+    <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required/>
+    <button style="margin-top:1.4rem;width:100%" type="submit" id="authBtn">Ingresar al panel</button></form>
+  <div class="notice hidden" id="authMsg"></div>
+</section>
+<section id="dashboard" class="hidden">
+  <div class="inline" style="justify-content:space-between;align-items:center"><div><p class="eyebrow">Gestión de evaluaciones</p><h1>Seguimiento académico</h1></div><button id="logoutBtn" class="subtle-button">Cerrar sesión</button></div>
+  <div class="tabbar"><button class="active" data-course="MON">Teoría y Política Monetaria</button><button data-course="POL">Políticas Públicas</button></div>
+  <div id="stats" class="kpis"></div>
+  <div class="card">
+    <div class="inline" style="justify-content:space-between"><div><h2 id="courseTitle">Teoría y Política Monetaria</h2><p class="muted small" id="courseStatus">La evaluación está desactivada hasta habilitarla.</p></div>
+    <button id="courseToggle">Habilitar examen</button></div>
+    <hr class="rule"/>
+    <div class="inline"><button id="refreshBtn" class="subtle-button">Actualizar</button><button id="exportBtn">Descargar Excel</button>
+       <label class="checkrow"><input type="checkbox" id="includeTests"/><span>Mostrar cuentas PRUEBA</span></label>
+    </div>
+    <div class="notice hidden" id="panelMsg"></div>
+    <div class="table-wrap" style="margin-top:1.25rem">
+      <table><thead><tr><th>N.º</th><th>Estudiante</th><th>Estado</th><th>Inicio (Perú)</th><th>Fin (Perú)</th><th>Pregunta actual</th><th>Salidas de pestaña</th><th>Salidas de pantalla completa</th><th>Última salida</th><th>Nota</th><th>Nota con penalidades</th><th>Preguntas penalizadas</th><th>Gestión</th></tr></thead>
+      <tbody id="studentsBody"></tbody></table>
+    </div>
+  </div>
+  <div class="card hidden" id="detailPanel"><div class="inline" style="justify-content:space-between"><h2 id="detailTitle">Detalle de respuestas</h2><button class="subtle-button" id="closeDetail">Cerrar detalle</button></div><div class="table-wrap"><table><thead><tr><th>N.º</th><th>Pregunta</th><th>Marcó</th><th>Correcta</th><th>Resultado</th><th>Penalizada</th><th>Hora respuesta</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+    <h3>Registro de actividad</h3><p class="muted small">Cada evento incluye la hora registrada por Supabase y la pregunta abierta. Una salida queda registrada y la pregunta afectada se excluye de la nota con penalidades; una incidencia técnica puede ser revisada por el docente.</p>
+    <div class="table-wrap"><table><thead><tr><th>Hora (Perú)</th><th>Evento</th><th>Pregunta</th><th>Detalle</th></tr></thead><tbody id="eventsBody"></tbody></table></div></div>
+  <p class="footer">Hora de Perú (America/Lima). Los accesos de contingencia se administran exclusivamente desde este panel.</p>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="config.js"></script><script src="admin.js" defer></script>
+</body></html>

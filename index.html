@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Evaluaciones — Teoría Monetaria y Políticas Públicas</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header><div class="wrap"><div class="school">EVALUACIONES ACADÉMICAS</div><div class="term">Teoría y Política Monetaria · Políticas Públicas</div></div></header>
+<main class="wrap">
+ <section class="card narrow" id="loginPanel">
+  <p class="eyebrow">Acceso individual</p><h1>Evaluación</h1>
+  <p class="muted">Ingrese el código personal que le entregó el docente. El sistema identificará automáticamente el curso y mostrará las instrucciones antes de iniciar.</p>
+  <form id="loginForm"><label for="accessCode">Código de acceso</label><input id="accessCode" autocomplete="off" spellcheck="false" placeholder="Escriba el código personal recibido" required maxlength="45"/>
+   <button style="margin-top:1.2rem;width:100%" type="submit" id="loginButton">Continuar</button>
+  </form><div id="loginMsg" class="notice hidden" aria-live="polite"></div>
+ </section>
+ <section class="card narrow hidden" id="instructionsPanel">
+  <p class="eyebrow" id="courseEyebrow">Curso</p><h1 id="hello">Hola</h1>
+  <p id="fullName" class="muted"></p>
+  <p>Antes de comenzar, lea con atención estas indicaciones. <strong>El tiempo todavía no ha empezado a correr.</strong></p>
+  <ol class="instructions">
+   <li>Resolverá <strong><span id="totalText">20</span> preguntas de opción múltiple</strong>, con una sola respuesta correcta por pregunta.</li>
+   <li>Dispone de <strong>entre <span id="secondsMin">75</span> y <span id="secondsMax">135</span> segundos por pregunta</strong>, según la dificultad. Las preguntas conceptuales cuentan con 75 segundos, las de análisis con 105 y las de cálculo con 135 segundos. Al agotarse, avanzará automáticamente y quedará sin responder si no seleccionó una alternativa a tiempo.</li>
+   <li>Una vez que presione <strong>Comenzar evaluación</strong>, el examen solicitará pantalla completa y se activará el registro de actividad.</li>
+   <li>Si cambia de pestaña, minimiza o abandona la pantalla completa, <strong>el sistema registrará la hora y la pregunta abierta</strong>. La evaluación NO se cerrará por ese hecho. No obstante, <strong>la pregunta en la que se registre la salida no sumará puntos en la nota con penalidades</strong>, aunque se responda correctamente. Varias salidas en la misma pregunta penalizan una sola vez.</li>
+   <li><strong>El tiempo seguirá corriendo aunque se aleje de la página.</strong> Las preguntas que venzan en su ausencia se omitirán. Si regresa, use el mismo código para continuar el intento en curso.</li>
+   <li>La evaluación permite un solo intento oficial. El código personal no puede compartirse. Las notas se comunicarán posteriormente mediante el docente.</li>
+   <li>Use una computadora con Chrome o Edge y conexión estable. Cierre antes las notificaciones y programas que puedan interrumpir la evaluación.</li>
+  </ol>
+  <div class="notice warning">La plataforma registra salidas de la pestaña y del modo pantalla completa. Se mostrarán al docente una nota por aciertos y otra que excluye las preguntas con salidas detectadas. Una incidencia puede deberse a una interrupción técnica y podrá revisarse con el docente. Utilice una computadora y una conexión estable; ante un incidente, comuníquelo al docente.</div>
+  <div class="notice warning hidden" id="resumeNotice">Este estudiante ya inició su evaluación. Al reanudar, el tiempo no se reinicia y puede haber preguntas que hayan vencido.</div>
+  <label class="checkrow"><input type="checkbox" id="understood"/><span>He leído las instrucciones y estoy preparado para comenzar.</span></label>
+  <div class="inline" style="margin-top:1.4rem"><button id="startBtn" disabled>Comenzar evaluación</button><button class="subtle-button" id="backBtn">Volver</button></div>
+  <div id="startMsg" class="notice hidden" aria-live="polite"></div>
+ </section>
+ <section class="card hidden" id="examPanel">
+  <p class="eyebrow" id="examCourse">Evaluación en curso</p>
+  <div class="question-top"><div><strong id="questionCount">Pregunta 1 de 20</strong><div class="muted small">Seleccione una alternativa y confirme para continuar.</div><div id="allottedSeconds" class="small muted">Tiempo asignado según dificultad</div></div><div><span class="timer" id="timer">01:15</span><div class="small muted">Tiempo restante</div></div></div>
+  <div class="notice warning hidden" id="fullscreenNotice">Ha salido del modo de pantalla completa; la salida quedó registrada y esta pregunta no sumará en la nota con penalidades. El examen continúa y el tiempo no se detiene. <button class="subtle-button" type="button" id="restoreFullscreen">Restaurar pantalla completa</button></div>
+  <div class="question-text" id="questionText"></div><div id="options" class="options"></div>
+  <div class="progress"><div id="progressFill" style="width:5%"></div></div>
+  <div class="inline" style="justify-content:space-between;margin-top:1.5rem"><button class="subtle-button" id="skipBtn">Dejar sin responder</button><button id="nextBtn" disabled>Guardar y continuar</button></div>
+  <div id="examMsg" class="notice hidden" aria-live="polite"></div><button id="retryQuestion" class="subtle-button hidden" type="button" style="margin-top:1rem">Reintentar cargar pregunta</button>
+ </section>
+ <section class="card narrow hidden" id="donePanel">
+  <p class="eyebrow">Evaluación terminada</p><h1 id="doneTitle">Intento finalizado</h1>
+  <p id="doneText"></p><div class="notice">Las respuestas registradas se conservarán para su revisión. La calificación será comunicada por el docente.</div>
+ </section>
+</main>
+<div class="footer">Evaluación académica · Acceso personal</div>
+<script src="config.js"></script><script src="student.js" defer></script>
+</body></html>
