@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const config=window.EXAM_CONFIG||{};
 const url=(config.supabaseUrl||'').replace(/\/$/,'');
-const api=url+'/functions/v1/exam-api';
+const api=url+'/functions/v1/quick-action';
 let client=null,session=null,course='MON',state=null;
 const names={MON:'Teoría y Política Monetaria',POL:'Políticas Públicas'};
 const statusName={activo:'En curso',enviado:'Enviado normalmente',tiempo_agotado:'Tiempo agotado',cerrado_docente:'Cerrado por el docente'};
