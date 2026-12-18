@@ -86,7 +86,7 @@ $('refreshBtn').addEventListener('click',refresh);
 $('courseToggle').addEventListener('click',async()=>{
  const active=Boolean(state?.cursos.find(c=>c.id===course)?.activo);
  if(!confirm((active?'Deshabilitar':'Habilitar')+' el examen de '+names[course]+'?'))return;
- try{await invoke('admin_toggle_curso',{curso,activo:!active});await refresh();message('Estado actualizado.','ok')}catch(e){message(e.message)}
+try{await invoke('admin_toggle_curso',{curso:course,activo:!active});await refresh();message('Estado actualizado.','ok')}catch(e){message(e.message)}
 });
 $('studentsBody').addEventListener('click',async event=>{
  const b=event.target.closest('button[data-act]');if(!b)return;
